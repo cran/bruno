@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Irene Gianeselli" />
+
+
+<title>Getting Started with bruno</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting Started with bruno</h1>
+<h4 class="author">Irene Gianeselli</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#what-does-bruno-predict" id="toc-what-does-bruno-predict">What does bruno predict?</a></li>
+<li><a href="#supply-a-binary-event" id="toc-supply-a-binary-event">1.
+Supply a binary event</a></li>
+<li><a href="#obtain-the-predictive-distribution" id="toc-obtain-the-predictive-distribution">2. Obtain the predictive
+distribution</a></li>
+<li><a href="#declare-an-event-from-measurements" id="toc-declare-an-event-from-measurements">3. Declare an event from
+measurements</a></li>
+<li><a href="#specify-separate-predictive-classes" id="toc-specify-separate-predictive-classes">4. Specify separate
+predictive classes</a></li>
+<li><a href="#continue-with-the-appropriate-workflow" id="toc-continue-with-the-appropriate-workflow">5. Continue with the
+appropriate workflow</a></li>
+<li><a href="#reference" id="toc-reference">Reference</a></li>
+</ul>
+</div>
+
+<div id="what-does-bruno-predict" class="section level2">
+<h2>What does bruno predict?</h2>
+<p>The predictive target in <em>bruno</em> is the recurrence of a binary
+event defined by the researcher. The event may represent attainment of a
+measurement criterion, a response category, or a specified relation
+between two measurements. Once the event has been defined, two questions
+arise: what probability should be assigned to its occurrence in the next
+comparable case, and how many occurrences are plausible in a future
+sample of a specified size?</p>
+<p>The original analytical procedure in <code>bruno()</code> is based on
+a Beta–Bernoulli specification. Its use requires a judgement that
+observed and future cases are exchangeable with respect to the declared
+event. The package does not establish this judgement from the data.
+Version 1.0.0 also provides a comparison with plug-in binomial
+predictions (<code>bruno_compare()</code>) and Bayesian logistic
+recurrence prediction conditional on covariates
+(<code>bruno_logistic()</code>). The latter requires the optional
+package <code>rstanarm</code>.</p>
+</div>
+<div id="supply-a-binary-event" class="section level2">
+<h2>1. Supply a binary event</h2>
+<p>Consider ten hypothetical cases, seven of which meet a prespecified
+criterion. The values <code>1</code> and <code>0</code> denote
+occurrence and non-occurrence. Logical values <code>TRUE</code> and
+<code>FALSE</code> can also be used.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>event_status <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">event =</span> event_status, <span class="at">mu0 =</span> <span class="fl">0.5</span>, <span class="at">tau =</span> <span class="dv">2</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>             <span class="at">future_n =</span> <span class="dv">10</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>fit</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; Predictive recurrence of a measurement-defined event</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt;   n s observed_rate mu0 tau next_probability</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;  10 7           0.7 0.5   2           0.6667</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; Future sample size: 10</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="fu">summary</span>(fit)</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; Predictive recurrence of a measurement-defined event</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt; Interval level: 95% </span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt; Cases: total = 10 ; analysed = 10 ; excluded = 0 </span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt; Observed cases: 10 </span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt; Event occurrences: 7 </span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt; Observed recurrence: 0.7 </span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt; mu0: 0.5 </span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; tau: 2 </span></span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="co">#&gt; Conditional beta: Beta(8, 4) </span></span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; Next-case probability: 0.6667 </span></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="co">#&gt; Conditional interval: [0.3903, 0.8907] </span></span>
+<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a><span class="co">#&gt; Predictive interval for T: [3, 10]</span></span></code></pre></div>
+<p>Before incorporating the observations, <code>mu0</code> is the mean
+of the initial beta assessment and <code>tau</code> is its
+concentration. The two parameters specify
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>τ</mi></mrow><annotation encoding="application/x-tex">a=\mu_0\tau</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">b=(1-\mu_0)\tau</annotation></semantics></math>.
+The illustrative choice <code>mu0 = 0.5, tau = 2</code> gives a uniform
+Beta(1, 1) assessment; it is not a universally appropriate default. With
+seven occurrences in ten cases, the conditional assessment is Beta(8,
+4), and the next-case predictive probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">8/12</annotation></semantics></math>.</p>
+<p>The summary reports a central probability interval for the
+conditional beta assessment and a central predictive interval for the
+future count. The first describes uncertainty in the mixing probability;
+the second describes uncertainty about the number of occurrences among
+the ten future cases. Neither is an interval for a future binary
+observation. Because the count is discrete, the probability contained by
+its interval may exceed the nominal level.</p>
+</div>
+<div id="obtain-the-predictive-distribution" class="section level2">
+<h2>2. Obtain the predictive distribution</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>pred</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt;     t  probability</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; 1   0 0.0008108507</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 2   1 0.0049898502</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 3   2 0.0168407444</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 4   3 0.0408260470</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 5   4 0.0785901405</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 6   5 0.1257442248</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 7   6 0.1702786378</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 8   7 0.1946041575</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 9   8 0.1824413976</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; 10  9 0.1297361050</span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt; 11 10 0.0551378446</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="fu">plot</span>(pred<span class="sc">$</span>t, pred<span class="sc">$</span>probability, <span class="at">type =</span> <span class="st">&quot;h&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Future event count&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Predictive probability&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>The two columns contain every possible recurrence count and its
+assigned probability. For example, the probability of at least six
+occurrences is obtained by summing the relevant masses.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">sum</span>(pred<span class="sc">$</span>probability[pred<span class="sc">$</span>t <span class="sc">&gt;=</span> <span class="dv">6</span>])</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt; [1] 0.7321981</span></span></code></pre></div>
+<p>The same conditional beta assessment can be used to predict
+recurrence for different future sample sizes.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">future_n =</span> <span class="dv">5</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt;   t probability</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; 1 0  0.01282051</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; 2 1  0.06410256</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; 3 2  0.16483516</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; 4 3  0.27472527</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; 5 4  0.30219780</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; 6 5  0.18131868</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="fu">summary</span>(fit, <span class="at">level =</span> <span class="fl">0.90</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; Predictive recurrence of a measurement-defined event</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; Interval level: 90% </span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; Cases: total = 10 ; analysed = 10 ; excluded = 0 </span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; Observed cases: 10 </span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; Event occurrences: 7 </span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; Observed recurrence: 0.7 </span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; mu0: 0.5 </span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; tau: 2 </span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; Conditional beta: Beta(8, 4) </span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; Next-case probability: 0.6667 </span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; Conditional interval: [0.4356, 0.8649] </span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; Predictive interval for T: [3, 10]</span></span></code></pre></div>
+<p>Changing <code>level</code> changes the reporting intervals, not the
+underlying distribution. The summary still refers to the future sample
+size originally supplied to <code>bruno()</code>; <code>predict()</code>
+returns a separate distribution when <code>future_n</code> is
+changed.</p>
+</div>
+<div id="declare-an-event-from-measurements" class="section level2">
+<h2>3. Declare an event from measurements</h2>
+<p>The package includes <code>bruno_example</code>, an artificial
+dataset of paired measurements. In this example the event is defined as
+<code>post &lt;= pre</code>. Its substantive interpretation depends on
+the measurement and the research question; the expression alone does not
+establish improvement or deterioration.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">data</span>(bruno_example)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>fit_paired <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">data =</span> bruno_example, <span class="at">id =</span> id, <span class="at">pre =</span> pre,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                    <span class="at">post =</span> post, <span class="at">event =</span> post <span class="sc">&lt;=</span> pre,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>                    <span class="at">mu0 =</span> <span class="fl">0.5</span>, <span class="at">tau =</span> <span class="dv">2</span>, <span class="at">future_n =</span> <span class="dv">10</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="fu">summary</span>(fit_paired)</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; Predictive recurrence of a measurement-defined event</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; Interval level: 95% </span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; Cases: total = 12 ; analysed = 11 ; excluded = 1 </span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; Observed cases: 11 </span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; Event occurrences: 8 </span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; Observed recurrence: 0.7273 </span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; mu0: 0.5 </span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; tau: 2 </span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; Conditional beta: Beta(9, 4) </span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; Next-case probability: 0.6923 </span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; Conditional interval: [0.4281, 0.9008] </span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; Predictive interval for T: [3, 10]</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>fit_paired<span class="sc">$</span>events</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt;     id pre post event included</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 1  P01   3    2  TRUE     TRUE</span></span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt; 2  P02   4    4  TRUE     TRUE</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; 3  P03   2    1  TRUE     TRUE</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; 4  P04   5    3  TRUE     TRUE</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 5  P05   3    4 FALSE     TRUE</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 6  P06   4   NA    NA    FALSE</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a><span class="co">#&gt; 7  P07   2    2  TRUE     TRUE</span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt; 8  P08   4    3  TRUE     TRUE</span></span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="co">#&gt; 9  P09   5    4  TRUE     TRUE</span></span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt; 10 P10   3    4 FALSE     TRUE</span></span>
+<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co">#&gt; 11 P11   2    3 FALSE     TRUE</span></span>
+<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a><span class="co">#&gt; 12 P12   4    3  TRUE     TRUE</span></span></code></pre></div>
+<p>An event that cannot be determined is excluded without imputation.
+The case-level information records the declared event and the inclusion
+indicator. In this example, eight occurrences are observed in eleven
+analysable cases.</p>
+</div>
+<div id="specify-separate-predictive-classes" class="section level2">
+<h2>4. Specify separate predictive classes</h2>
+<p>If the researcher considers two classes separately exchangeable for
+their respective predictions, <code>group</code> permits distinct
+recurrence calculations. The same initial assessment can be used for
+both classes, or separate assessments can be specified by named
+vectors.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>fit_grouped <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">data =</span> bruno_example, <span class="at">id =</span> id, <span class="at">pre =</span> pre,</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>                     <span class="at">post =</span> post, <span class="at">event =</span> post <span class="sc">&lt;=</span> pre, <span class="at">group =</span> group,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>                     <span class="at">mu0 =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.5</span>, <span class="at">B =</span> <span class="fl">0.5</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>                     <span class="at">tau =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">2</span>, <span class="at">B =</span> <span class="dv">2</span>), <span class="at">future_n =</span> <span class="dv">5</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="fu">summary</span>(fit_grouped)</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; Predictive recurrence of a measurement-defined event</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; Interval level: 95% </span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; Cases: total = 12 ; analysed = 10 ; excluded = 2 </span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; Predictive class: A </span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; Observed cases: 5 </span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; Event occurrences: 4 </span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; Observed recurrence: 0.8 </span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; mu0: 0.5 </span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; tau: 2 </span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; Conditional beta: Beta(5, 2) </span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; Next-case probability: 0.7143 </span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; Conditional interval: [0.3588, 0.9567] </span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; Predictive interval for T: [1, 5] </span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; Predictive class: B </span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt; Observed cases: 5 </span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; Event occurrences: 3 </span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; Observed recurrence: 0.6 </span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; mu0: 0.5 </span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; tau: 2 </span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; Conditional beta: Beta(4, 3) </span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; Next-case probability: 0.5714 </span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; Conditional interval: [0.2228, 0.8819] </span></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt; Predictive interval for T: [0, 5]</span></span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="fu">predict</span>(fit_grouped)</span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt;    group t probability</span></span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a><span class="co">#&gt; 1      A 0  0.01298701</span></span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a><span class="co">#&gt; 2      A 1  0.05411255</span></span>
+<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a><span class="co">#&gt; 3      A 2  0.12987013</span></span>
+<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a><span class="co">#&gt; 4      A 3  0.22727273</span></span>
+<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a><span class="co">#&gt; 5      A 4  0.30303030</span></span>
+<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a><span class="co">#&gt; 6      A 5  0.27272727</span></span>
+<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a><span class="co">#&gt; 7      B 0  0.04545455</span></span>
+<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="co">#&gt; 8      B 1  0.12987013</span></span>
+<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a><span class="co">#&gt; 9      B 2  0.21645022</span></span>
+<span id="cb6-42"><a href="#cb6-42" tabindex="-1"></a><span class="co">#&gt; 10     B 3  0.25974026</span></span>
+<span id="cb6-43"><a href="#cb6-43" tabindex="-1"></a><span class="co">#&gt; 11     B 4  0.22727273</span></span>
+<span id="cb6-44"><a href="#cb6-44" tabindex="-1"></a><span class="co">#&gt; 12     B 5  0.12121212</span></span>
+<span id="cb6-45"><a href="#cb6-45" tabindex="-1"></a>fit_grouped<span class="sc">$</span>events</span>
+<span id="cb6-46"><a href="#cb6-46" tabindex="-1"></a><span class="co">#&gt;     id pre post group event included</span></span>
+<span id="cb6-47"><a href="#cb6-47" tabindex="-1"></a><span class="co">#&gt; 1  P01   3    2     A  TRUE     TRUE</span></span>
+<span id="cb6-48"><a href="#cb6-48" tabindex="-1"></a><span class="co">#&gt; 2  P02   4    4     A  TRUE     TRUE</span></span>
+<span id="cb6-49"><a href="#cb6-49" tabindex="-1"></a><span class="co">#&gt; 3  P03   2    1     A  TRUE     TRUE</span></span>
+<span id="cb6-50"><a href="#cb6-50" tabindex="-1"></a><span class="co">#&gt; 4  P04   5    3     A  TRUE     TRUE</span></span>
+<span id="cb6-51"><a href="#cb6-51" tabindex="-1"></a><span class="co">#&gt; 5  P05   3    4     A FALSE     TRUE</span></span>
+<span id="cb6-52"><a href="#cb6-52" tabindex="-1"></a><span class="co">#&gt; 6  P06   4   NA     A    NA    FALSE</span></span>
+<span id="cb6-53"><a href="#cb6-53" tabindex="-1"></a><span class="co">#&gt; 7  P07   2    2     B  TRUE     TRUE</span></span>
+<span id="cb6-54"><a href="#cb6-54" tabindex="-1"></a><span class="co">#&gt; 8  P08   4    3     B  TRUE     TRUE</span></span>
+<span id="cb6-55"><a href="#cb6-55" tabindex="-1"></a><span class="co">#&gt; 9  P09   5    4     B  TRUE     TRUE</span></span>
+<span id="cb6-56"><a href="#cb6-56" tabindex="-1"></a><span class="co">#&gt; 10 P10   3    4     B FALSE     TRUE</span></span>
+<span id="cb6-57"><a href="#cb6-57" tabindex="-1"></a><span class="co">#&gt; 11 P11   2    3     B FALSE     TRUE</span></span>
+<span id="cb6-58"><a href="#cb6-58" tabindex="-1"></a><span class="co">#&gt; 12 P12   4    3  &lt;NA&gt;  TRUE    FALSE</span></span></code></pre></div>
+<p>Missing class membership results in exclusion from class-specific
+calculations. Each distribution concerns five future cases from its own
+class. These separate distributions do not specify a joint distribution
+across classes, and grouping is not a test of exchangeability.</p>
+</div>
+<div id="continue-with-the-appropriate-workflow" class="section level2">
+<h2>5. Continue with the appropriate workflow</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Research question</th>
+<th align="left">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Recurrence within a specified predictive class</td>
+<td align="left"><code>bruno()</code></td>
+</tr>
+<tr class="even">
+<td align="left">Effect of treating the event probability as fixed</td>
+<td align="left"><code>bruno_compare()</code></td>
+</tr>
+<tr class="odd">
+<td align="left">Recurrence given future covariate profiles</td>
+<td align="left"><code>bruno_logistic()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The vignette <code>bruno-standard</code> presents the published
+application and sensitivity to the initial assessment. The vignette
+<code>bruno-advanced</code> introduces both extensions, including the
+distinction between a conditional Poisson-binomial distribution and its
+posterior predictive mixture.</p>
+</div>
+<div id="reference" class="section level2">
+<h2>Reference</h2>
+<p>Gianeselli, I. (2026). How likely are your future participants to
+meet the same measurement criterion? The R package bruno. <em>Applied
+Psychological Measurement</em>. Advance online publication. <a href="https://doi.org/10.1177/01466216261490071" class="uri">https://doi.org/10.1177/01466216261490071</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

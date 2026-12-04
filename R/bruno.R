@@ -37,11 +37,15 @@
 #'   exactly one value for each analysed class.
 #' @param group Optional unquoted column name identifying predictive classes
 #'   when `data` is supplied, or an optional grouping vector when `data`
-#'   is omitted. Prediction is performed separately within each analysed
-#'   predictive class.
+#'   is omitted. Empty class labels are not permitted. Missing class
+#'   labels (including numeric `NaN` values) are permitted, but the
+#'   corresponding cases are excluded from recurrence calculations.
+#'   Distinct class labels must remain distinct after character conversion.
+#'   Prediction is performed separately within each analysed predictive class.
 #' @param future_n Positive integer giving the prespecified number of cases
 #'   in the future sample. Defaults to `1`.
 #'
+#'   A maximum of 1,000,000 cases is supported for a full count distribution.
 #' @details
 #' Let \eqn{E_i} denote the binary event defined for case \eqn{i} from the
 #' observed measurement outcome or outcomes. `bruno()` does not assign a
@@ -418,4 +422,3 @@ bruno <- function(data = NULL,
 
   out
 }
-

@@ -55,11 +55,16 @@ exactly one value for each analysed class.}
 
 \item{group}{Optional unquoted column name identifying predictive classes
 when `data` is supplied, or an optional grouping vector when `data`
-is omitted. Prediction is performed separately within each analysed
-predictive class.}
+is omitted. Empty class labels are not permitted. Missing class
+labels (including numeric \code{NaN} values) are permitted, but the
+corresponding cases are excluded from recurrence calculations.
+Distinct class labels must remain distinct after character conversion.
+Prediction is performed separately within each analysed predictive class.}
 
 \item{future_n}{Positive integer giving the prespecified number of cases
-in the future sample. Defaults to `1`.}
+  in the future sample. Defaults to `1`.
+
+  A maximum of 1,000,000 cases is supported for a full count distribution.}
 }
 \value{
 An object of class `"bruno_fit"` containing:

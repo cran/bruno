@@ -19,7 +19,7 @@
 #' \quad t=0,\ldots,m.
 #' }
 #'
-#' The probability mass function is evaluated on the log scale. A common
+#' Adjacent probability ratios are accumulated on the log scale. A common
 #' log-scale shift is applied before exponentiation to reduce numerical
 #' underflow, after which the probabilities are normalised to sum to one.
 #' This numerical procedure evaluates the same beta-binomial probability
@@ -47,7 +47,7 @@ beta_binomial <- function(future_n,
 
   validate_future_n(future_n)
 
-  if (!is.numeric(alpha) ||
+  if (!is_real_vector(alpha) ||
       length(alpha) != 1L ||
       is.na(alpha) ||
       !is.finite(alpha) ||
@@ -58,7 +58,7 @@ beta_binomial <- function(future_n,
     )
   }
 
-  if (!is.numeric(beta) ||
+  if (!is_real_vector(beta) ||
       length(beta) != 1L ||
       is.na(beta) ||
       !is.finite(beta) ||
@@ -71,13 +71,11 @@ beta_binomial <- function(future_n,
 
   t <- 0:future_n
 
-  log_probability <-
-    lchoose(future_n, t) +
-    lbeta(
-      alpha + t,
-      beta + future_n - t
-    ) -
-    lbeta(alpha, beta)
+  # Adjacent probability ratios, with no subtraction of log-beta values.
+  j <- seq_len(future_n) - 1
+  log_ratio <- (log(future_n - j) - log(j + 1)) +
+    (log(alpha + j) - log(beta + (future_n - j - 1)))
+  log_probability <- c(0, cumsum(log_ratio))
 
   log_shift <- max(log_probability)
 
@@ -128,7 +126,7 @@ beta_binomial <- function(future_n,
 beta_binomial_quantile <- function(distribution,
                                    prob) {
 
-  if (!is.numeric(prob) ||
+  if (!is_real_vector(prob) ||
       length(prob) != 1L ||
       is.na(prob) ||
       !is.finite(prob) ||

@@ -1,0 +1,110 @@
+---
+title: "Getting Started with bruno"
+author: "Irene Gianeselli"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    math_method: mathml
+    fig_width: 6
+    fig_height: 3.8
+vignette: >
+  %\VignetteIndexEntry{Getting Started with bruno}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", error = FALSE)
+library(bruno)
+```
+
+## What does bruno predict?
+
+The predictive target in *bruno* is the recurrence of a binary event defined by the researcher. The event may represent attainment of a measurement criterion, a response category, or a specified relation between two measurements. Once the event has been defined, two questions arise: what probability should be assigned to its occurrence in the next comparable case, and how many occurrences are plausible in a future sample of a specified size?
+
+The original analytical procedure in `bruno()` is based on a Beta--Bernoulli specification. Its use requires a judgement that observed and future cases are exchangeable with respect to the declared event. The package does not establish this judgement from the data. Version 1.0.0 also provides a comparison with plug-in binomial predictions (`bruno_compare()`) and Bayesian logistic recurrence prediction conditional on covariates (`bruno_logistic()`). The latter requires the optional package `rstanarm`.
+
+## 1. Supply a binary event
+
+Consider ten hypothetical cases, seven of which meet a prespecified criterion. The values `1` and `0` denote occurrence and non-occurrence. Logical values `TRUE` and `FALSE` can also be used.
+
+```{r direct-event}
+event_status <- c(1, 0, 1, 1, 0, 1, 1, 0, 1, 1)
+fit <- bruno(event = event_status, mu0 = 0.5, tau = 2,
+             future_n = 10)
+fit
+summary(fit)
+```
+
+Before incorporating the observations, `mu0` is the mean of the initial beta assessment and `tau` is its concentration. The two parameters specify $a=\mu_0\tau$ and $b=(1-\mu_0)\tau$. The illustrative choice `mu0 = 0.5, tau = 2` gives a uniform Beta(1, 1) assessment; it is not a universally appropriate default. With seven occurrences in ten cases, the conditional assessment is Beta(8, 4), and the next-case predictive probability is $8/12$.
+
+The summary reports a central probability interval for the conditional beta assessment and a central predictive interval for the future count. The first describes uncertainty in the mixing probability; the second describes uncertainty about the number of occurrences among the ten future cases. Neither is an interval for a future binary observation. Because the count is discrete, the probability contained by its interval may exceed the nominal level.
+
+## 2. Obtain the predictive distribution
+
+```{r count-distribution}
+pred <- predict(fit)
+pred
+plot(pred$t, pred$probability, type = "h", lwd = 2,
+     xlab = "Future event count", ylab = "Predictive probability")
+```
+
+The two columns contain every possible recurrence count and its assigned probability. For example, the probability of at least six occurrences is obtained by summing the relevant masses.
+
+```{r threshold}
+sum(pred$probability[pred$t >= 6])
+```
+
+The same conditional beta assessment can be used to predict recurrence for different future sample sizes.
+
+```{r new-horizon}
+predict(fit, future_n = 5)
+summary(fit, level = 0.90)
+```
+
+Changing `level` changes the reporting intervals, not the underlying distribution. The summary still refers to the future sample size originally supplied to `bruno()`; `predict()` returns a separate distribution when `future_n` is changed.
+
+## 3. Declare an event from measurements
+
+The package includes `bruno_example`, an artificial dataset of paired measurements. In this example the event is defined as `post <= pre`. Its substantive interpretation depends on the measurement and the research question; the expression alone does not establish improvement or deterioration.
+
+```{r paired}
+data(bruno_example)
+fit_paired <- bruno(data = bruno_example, id = id, pre = pre,
+                    post = post, event = post <= pre,
+                    mu0 = 0.5, tau = 2, future_n = 10)
+summary(fit_paired)
+fit_paired$events
+```
+
+An event that cannot be determined is excluded without imputation. The case-level information records the declared event and the inclusion indicator. In this example, eight occurrences are observed in eleven analysable cases.
+
+## 4. Specify separate predictive classes
+
+If the researcher considers two classes separately exchangeable for their respective predictions, `group` permits distinct recurrence calculations. The same initial assessment can be used for both classes, or separate assessments can be specified by named vectors.
+
+```{r classes}
+fit_grouped <- bruno(data = bruno_example, id = id, pre = pre,
+                     post = post, event = post <= pre, group = group,
+                     mu0 = c(A = 0.5, B = 0.5),
+                     tau = c(A = 2, B = 2), future_n = 5)
+summary(fit_grouped)
+predict(fit_grouped)
+fit_grouped$events
+```
+
+Missing class membership results in exclusion from class-specific calculations. Each distribution concerns five future cases from its own class. These separate distributions do not specify a joint distribution across classes, and grouping is not a test of exchangeability.
+
+## 5. Continue with the appropriate workflow
+
+| Research question | Function |
+|:--|:--|
+| Recurrence within a specified predictive class | `bruno()` |
+| Effect of treating the event probability as fixed | `bruno_compare()` |
+| Recurrence given future covariate profiles | `bruno_logistic()` |
+
+The vignette `bruno-standard` presents the published application and sensitivity to the initial assessment. The vignette `bruno-advanced` introduces both extensions, including the distinction between a conditional Poisson-binomial distribution and its posterior predictive mixture.
+
+## Reference
+
+Gianeselli, I. (2026). How likely are your future participants to meet the same measurement criterion? The R package bruno. *Applied Psychological Measurement*. Advance online publication. <https://doi.org/10.1177/01466216261490071>

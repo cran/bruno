@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Irene Gianeselli" />
+
+
+<title>bruno: Advanced Applications</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">bruno: Advanced Applications</h1>
+<h4 class="author">Irene Gianeselli</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#comparing-predictive-distributions" id="toc-comparing-predictive-distributions">1. Comparing predictive
+distributions</a>
+<ul>
+<li><a href="#the-contribution-of-uncertainty-in-the-event-probability" id="toc-the-contribution-of-uncertainty-in-the-event-probability">The
+contribution of uncertainty in the event probability</a></li>
+<li><a href="#a-random-partition-of-the-original-sample" id="toc-a-random-partition-of-the-original-sample">A random partition of
+the original sample</a></li>
+</ul></li>
+<li><a href="#recurrence-conditional-on-covariates" id="toc-recurrence-conditional-on-covariates">2. Recurrence conditional
+on covariates</a>
+<ul>
+<li><a href="#model-and-predictive-target" id="toc-model-and-predictive-target">Model and predictive
+target</a></li>
+<li><a href="#the-poisson-binomial-distribution" id="toc-the-poisson-binomial-distribution">The Poisson-binomial
+distribution</a></li>
+<li><a href="#application-to-the-freedom-goal-score" id="toc-application-to-the-freedom-goal-score">Application to the
+freedom-goal score</a></li>
+<li><a href="#sampling-diagnostics" id="toc-sampling-diagnostics">Sampling diagnostics</a></li>
+<li><a href="#individual-and-common-profile-prediction" id="toc-individual-and-common-profile-prediction">Individual and
+common-profile prediction</a></li>
+<li><a href="#prediction-for-a-subgroup-with-heterogeneous-profiles" id="toc-prediction-for-a-subgroup-with-heterogeneous-profiles">Prediction
+for a subgroup with heterogeneous profiles</a></li>
+</ul></li>
+<li><a href="#reproducing-the-empirical-inputs" id="toc-reproducing-the-empirical-inputs">Reproducing the empirical
+inputs</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</div>
+
+<p>Version 1.0.0 extends recurrence prediction in two directions. First,
+the beta-binomial distribution can be compared with a binomial
+distribution based on a fixed event probability. Second, recurrence
+probabilities may depend on covariates, with the future count
+distribution obtained by integrating conditional Poisson-binomial
+distributions. Discussions with Giulio Costantini informed the
+development of these extensions. The predictive target remains the
+recurrence of a measurement-defined event.</p>
+<div id="comparing-predictive-distributions" class="section level2">
+<h2>1. Comparing predictive distributions</h2>
+<div id="the-contribution-of-uncertainty-in-the-event-probability" class="section level3">
+<h3>The contribution of uncertainty in the event probability</h3>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+occurrences have been observed in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+cases and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+further cases are envisaged. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∣</mo><mi>D</mi><mo>∼</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>α</mi><mo>*</mo></msup><mo>,</mo><msup><mi>β</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p\mid D\sim\mathrm{Beta}(\alpha^*,\beta^*)</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mo>*</mo></msup><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>τ</mi><mo>+</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">\alpha^*=\mu_0\tau+s</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>β</mi><mo>*</mo></msup><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>τ</mi><mo>+</mo><mi>n</mi><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">\beta^*=(1-\mu_0)\tau+n-s</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><msup><mi>α</mi><mo>*</mo></msup><mo>+</mo><msup><mi>β</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">\kappa=\alpha^*+\beta^*</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>α</mi><mo>*</mo></msup><mi>/</mi><mi>κ</mi></mrow><annotation encoding="application/x-tex">q=\alpha^*/\kappa</annotation></semantics></math>.</p>
+<p>The plug-in binomial prediction uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>s</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\widehat p=s/n</annotation></semantics></math>
+and assigns mass</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>=</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>t</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>p</mi><mo accent="true">̂</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>m</mi><mo>−</mo><mi>t</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P_{\mathrm{Bin}}(T=t)={m\choose t}\widehat p^t(1-\widehat p)^{m-t}.
+</annotation></semantics></math></p>
+<p>The beta-binomial prediction integrates over the conditional beta
+assessment. Its mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">mq</annotation></semantics></math>.
+By the law of total variance,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>m</mi><mspace width="0.167em"></mspace><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msup><mi>m</mi><mn>2</mn></msup><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>m</mi><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mfrac><mrow><mi>κ</mi><mo>+</mo><mi>m</mi></mrow><mrow><mi>κ</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\operatorname{Var}(T\mid D)
+&amp;=m\,\mathbb E[p(1-p)\mid D]+m^2\operatorname{Var}(p\mid D)\\
+&amp;=mq(1-q)+m(m-1)\operatorname{Var}(p\mid D)\\
+&amp;=mq(1-q)\frac{\kappa+m}{\kappa+1}.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The binomial with fixed probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">s/n</annotation></semantics></math>
+need not have the same mean as the beta-binomial. A second comparison,
+with the binomial probability fixed at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>,
+isolates the contribution of uncertainty about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+At this common mean, the variance difference is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">B</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>m</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>κ</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{Var}_{\mathrm{BB}}(T)-\operatorname{Var}_{\mathrm{Bin}(m,q)}(T)
+=\frac{m(m-1)q(1-q)}{\kappa+1}.
+</annotation></semantics></math></p>
+<p>It is positive for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m&gt;1</annotation></semantics></math>
+under the proper beta specification and zero for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>.
+This identity concerns variance; it does not assert that every discrete
+equal-tail interval must be strictly wider, nor that one prediction will
+perform better under every possible data-generating process.</p>
+</div>
+<div id="a-random-partition-of-the-original-sample" class="section level3">
+<h3>A random partition of the original sample</h3>
+<p>Gianeselli (2026) reported 854 occurrences among 995 participants in
+Study 2 of Costantini et al. (2021). To illustrate the first extension,
+a simple random subset of 100 original case records was selected without
+replacement (seed 2026), leaving 895 records for comparison. The event,
+<code>Behav_9 == 5</code>, was defined before the split. Only the
+training outcomes enter the predictive calculations. The remaining
+records provide a retrospective comparison count; they are not an
+independently recruited prospective sample.</p>
+<p>The following code uses the event counts obtained from that actual
+partition. The original case records are not distributed with the
+package. The final section gives the code for reproducing the partition
+locally.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>n_train <span class="ot">&lt;-</span> <span class="dv">100</span><span class="dt">L</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>s_train <span class="ot">&lt;-</span> <span class="dv">87</span><span class="dt">L</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="dv">895</span><span class="dt">L</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>s_remaining <span class="ot">&lt;-</span> <span class="dv">767</span><span class="dt">L</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="fu">c</span>(<span class="at">training_n =</span> n_train, <span class="at">training_events =</span> s_train,</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="at">comparison_n =</span> m, <span class="at">comparison_events =</span> s_remaining)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt;        training_n   training_events      comparison_n comparison_events </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;               100                87               895               767</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>training_event <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="dt">L</span>, <span class="dv">0</span><span class="dt">L</span>), <span class="at">times =</span> <span class="fu">c</span>(s_train, n_train <span class="sc">-</span> s_train))</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">event =</span> training_event, <span class="at">mu0 =</span> <span class="fl">0.5</span>, <span class="at">tau =</span> <span class="dv">2</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>             <span class="at">future_n =</span> m)</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">bruno_compare</span>(fit, <span class="at">observed_count =</span> s_remaining)</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="fu">summary</span>(cmp)</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co">#&gt;           model     mean  variance       sd lower upper observed_probability</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt; 1 Beta-binomial 772.1569 1025.8676 32.02917   703   828           0.01177392</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt; 2      Binomial 778.6500  101.2245 10.06104   759   798           0.01982630</span></span></code></pre></div>
+<p>The column <code>observed_probability</code> is the probability mass
+assigned to the specified comparison count. A central 95% predictive
+interval describes a range of possible counts before observing a future
+sample. The dotted vertical line marks the count observed in the
+remaining 895 records.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">plot</span>(cmp)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>The following comparison fixes the binomial probability at the
+conditional beta mean.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>cmp_matched <span class="ot">&lt;-</span> <span class="fu">bruno_compare</span>(fit, <span class="at">plug_in =</span> <span class="st">&quot;conditional&quot;</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>                             <span class="at">observed_count =</span> s_remaining)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="fu">summary</span>(cmp_matched)</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt;           model     mean  variance       sd lower upper observed_probability</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; 1 Beta-binomial 772.1569 1025.8676 32.02917   703   828           0.01177392</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 2      Binomial 772.1569  105.9823 10.29477   752   792           0.03362561</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="fu">plot</span>(cmp_matched)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>Both means are now the same, up to numerical precision. The variance
+difference follows directly from the identity above.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>r <span class="ot">&lt;-</span> fit<span class="sc">$</span>results[[<span class="dv">1</span><span class="dt">L</span>]]</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>kappa <span class="ot">&lt;-</span> r<span class="sc">$</span>conditional_alpha <span class="sc">+</span> r<span class="sc">$</span>conditional_beta</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>q <span class="ot">&lt;-</span> r<span class="sc">$</span>next_probability</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>expected_difference <span class="ot">&lt;-</span> m <span class="sc">*</span> (m <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> q <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> q) <span class="sc">/</span> (kappa <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>st <span class="ot">&lt;-</span> <span class="fu">summary</span>(cmp_matched)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">analytical =</span> expected_difference,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="at">from_distributions =</span> st<span class="sc">$</span>variance[<span class="dv">1</span>] <span class="sc">-</span> st<span class="sc">$</span>variance[<span class="dv">2</span>])</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;         analytical from_distributions </span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;           919.8853           919.8853</span></span></code></pre></div>
+<p>A single comparison count cannot establish general predictive
+superiority. Repeated evaluation on suitable held-out samples with
+prespecified proper scoring rules would address a different question
+(Gneiting &amp; Raftery, 2007). The comparison illustrates how
+uncertainty in the event probability affects the predictive
+distribution.</p>
+</div>
+</div>
+<div id="recurrence-conditional-on-covariates" class="section level2">
+<h2>2. Recurrence conditional on covariates</h2>
+<div id="model-and-predictive-target" class="section level3">
+<h3>Model and predictive target</h3>
+<p>The beta-binomial model assigns a common event probability within a
+predictive class. When relevant individual characteristics are
+available, a conditional specification may be more informative. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐱</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\mathbf x_i</annotation></semantics></math>
+denote the covariates of case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝛉</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>,</mo><mi>𝛃</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol\theta=(\beta_0,\boldsymbol\beta)</annotation></semantics></math>
+the logistic regression coefficients. The model assumes independent
+Bernoulli event indicators conditional on the coefficients and
+covariates, with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mrow><mi mathvariant="normal">logit</mi><mo>⁡</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msubsup><mi>𝐱</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>𝛃</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_i(\boldsymbol\theta)=\operatorname{logit}^{-1}
+(\beta_0+\mathbf x_i^\top\boldsymbol\beta).
+</annotation></semantics></math></p>
+<p><code>bruno_logistic()</code> uses <code>rstanarm</code> to obtain
+posterior draws. It assigns independent zero-centred normal priors to
+slopes on the supplied covariate scale and to the intercept in the
+internally centred parameterisation of <code>rstanarm</code>. The
+default standard deviations are 2.5; the examples below specify the
+scales explicitly. Prior suitability depends on predictor units and
+plausible effect sizes. The model is not a conjugate extension of the
+Beta–Bernoulli specification.</p>
+<p>For a future case with known covariates, the predictive probability
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub><mo>=</mo><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>D</mi><mo>,</mo><msub><mi>𝐗</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q_j=\mathbb E[p_j(\boldsymbol\theta)\mid D,\mathbf X_{\mathrm{new}}].
+</annotation></semantics></math></p>
+<p>Here the observed design is part of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>,
+and the supplied future covariates are treated as fixed. For different
+covariate profiles, the conditional Bernoulli laws need not be
+identical. Equal profiles have the same conditional event law. The
+relevance of the conditional model for future cases remains a
+substantive assumption.</p>
+</div>
+<div id="the-poisson-binomial-distribution" class="section level3">
+<h3>The Poisson-binomial distribution</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><msub><mi>E</mi><mrow><mi>n</mi><mo>+</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T=\sum_{j=1}^m E_{n+j}</annotation></semantics></math>.
+Given the coefficients and the future design matrix,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+follows a Poisson-binomial law, the sum of independent, potentially
+non-identically distributed Bernoulli variables (Hong, 2013). Its
+probability generating function is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>∣</mo><mi>𝛉</mi><mo>,</mo><msub><mi>𝐗</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_T(z\mid\boldsymbol\theta,\mathbf X_{\mathrm{new}})
+=\prod_{j=1}^m\{1-p_j(\boldsymbol\theta)+p_j(\boldsymbol\theta)z\}.
+</annotation></semantics></math></p>
+<p>Multiplication by the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>th
+factor shows that the coefficients satisfy</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>p</mi><mi>j</mi></msub><msub><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+f_j(t)=(1-p_j)f_{j-1}(t)+p_jf_{j-1}(t-1),
+</annotation></semantics></math></p>
+<p>with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f_0(0)=1</annotation></semantics></math>
+and zero mass outside the support. The recursion implemented in
+<em>bruno</em> computes this conditional mass function without
+simulating future Bernoulli outcomes. It is exact in real arithmetic,
+subject to floating-point rounding in the implementation.</p>
+<p>The posterior predictive distribution integrates this conditional
+distribution over the joint posterior of the coefficients:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>=</mo><mi>t</mi><mo>∣</mo><mi>D</mi><mo>,</mo><msub><mi>𝐗</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>;</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>π</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>𝛉</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(T=t\mid D,\mathbf X_{\mathrm{new}})=
+\int f_m(t;\boldsymbol\theta)\,\pi(\boldsymbol\theta\mid D)\,d\boldsymbol\theta.
+</annotation></semantics></math></p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+joint posterior draws, <em>bruno</em> estimates this integral by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>S</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msubsup><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>S</mi></msubsup><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>;</mo><msup><mi>𝛉</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S^{-1}\sum_{r=1}^S f_m(t;\boldsymbol\theta^{(r)})</annotation></semantics></math>.
+The resulting distribution is a Monte Carlo approximation to a mixture
+of Poisson-binomial laws. Applying one Poisson-binomial calculation to
+the posterior mean probabilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>j</mi></msub><annotation encoding="application/x-tex">q_j</annotation></semantics></math>
+would generally omit dependence induced by the shared coefficients. In
+particular, conditional independence gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>∣</mo><mi>D</mi><mo>,</mo><msub><mi>𝐗</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>∣</mo><mi>D</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>p</mi><mi>j</mi></msub><mo>∣</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{Var}(T\mid D,\mathbf X_{\mathrm{new}})
+=\mathbb E\left[\sum_j p_j(1-p_j)\mid D\right]
++\operatorname{Var}\left(\sum_jp_j\mid D\right),
+</annotation></semantics></math></p>
+<p>where the future design is fixed throughout. Equivalently, the
+variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><msub><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>,</mo><msub><mi>p</mi><mi>j</mi></msub><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sum_j q_j(1-q_j)+2\sum_{i&lt;j}\operatorname{Cov}(p_i,p_j\mid D)</annotation></semantics></math>.
+The covariance terms need not all be positive for different profiles. If
+all profiles are identical, the conditional distribution reduces to a
+binomial; the posterior predictive distribution is then a mixture of
+binomials, not generally a beta-binomial.</p>
+</div>
+<div id="application-to-the-freedom-goal-score" class="section level3">
+<h3>Application to the freedom-goal score</h3>
+<p>The event is again a response of 5 to <code>Behav_9</code>. As an
+illustrative covariate, we use the mean score for freedom-related goals
+(<code>G2mean</code>), computed from the 13 items specified in the
+authors’ original analysis code: <code>Goal_2</code>,
+<code>Goal_3</code>, <code>Goal_4</code>, <code>Goal_5</code>,
+<code>Goal_6</code>, <code>Goal_8</code>, <code>Goal_9</code>,
+<code>Goal_12</code>, <code>Goal_15</code>, <code>Goal_16</code>,
+<code>Goal_18</code>, <code>Goal_19</code> and <code>Goal_23</code>. All
+995 records have complete responses to these items and to the event
+item. The logistic model is fitted specifically for this application
+using the data of Costantini et al. (2021).</p>
+<p>The item sum takes integer values and the mean equals the sum divided
+by 13. The following frequency table contains the numbers of
+event-negative and event-positive observations at each observed sum.
+These aggregate counts suffice for the Bernoulli logistic likelihood
+with this single predictor: expanding a cell into repeated event and
+score values recovers the same likelihood, up to factors independent of
+the coefficients. No original participant records, identifiers or other
+covariates are included.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>freq <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">score_sum =</span> <span class="fu">c</span>(<span class="dv">13</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">19</span>, <span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">22</span>, <span class="dv">23</span>, <span class="dv">24</span>, <span class="dv">25</span>, <span class="dv">26</span>, <span class="dv">27</span>, <span class="dv">28</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>    <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">31</span>, <span class="dv">32</span>, <span class="dv">33</span>, <span class="dv">34</span>, <span class="dv">35</span>, <span class="dv">36</span>, <span class="dv">37</span>, <span class="dv">38</span>, <span class="dv">39</span>, <span class="dv">40</span>, <span class="dv">41</span>, <span class="dv">42</span>, <span class="dv">43</span>, <span class="dv">44</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    <span class="dv">45</span>, <span class="dv">46</span>, <span class="dv">47</span>, <span class="dv">48</span>, <span class="dv">51</span>, <span class="dv">52</span>, <span class="dv">53</span>, <span class="dv">62</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">non_event =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">9</span>, <span class="dv">10</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    <span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>    <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">event =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">11</span>, <span class="dv">27</span>, <span class="dv">30</span>, <span class="dv">42</span>, <span class="dv">43</span>, <span class="dv">49</span>, <span class="dv">41</span>, <span class="dv">57</span>, <span class="dv">39</span>, <span class="dv">57</span>, <span class="dv">44</span>, <span class="dv">43</span>, <span class="dv">36</span>, <span class="dv">41</span>, <span class="dv">38</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>    <span class="dv">33</span>, <span class="dv">26</span>, <span class="dv">22</span>, <span class="dv">23</span>, <span class="dv">24</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">10</span>, <span class="dv">14</span>, <span class="dv">13</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>    <span class="dv">6</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>)</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>dat_goal <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  <span class="at">goal_free =</span> <span class="fu">rep</span>(freq<span class="sc">$</span>score_sum <span class="sc">/</span> <span class="dv">13</span>, freq<span class="sc">$</span>non_event <span class="sc">+</span> freq<span class="sc">$</span>event),</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>  <span class="at">event =</span> <span class="fu">unlist</span>(<span class="fu">Map</span>(<span class="cf">function</span>(a, b) <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>), <span class="fu">c</span>(a, b)),</span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>                     freq<span class="sc">$</span>non_event, freq<span class="sc">$</span>event), <span class="at">use.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>)</span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(dat_goal) <span class="sc">==</span> <span class="dv">995</span><span class="dt">L</span>, <span class="fu">sum</span>(dat_goal<span class="sc">$</span>event) <span class="sc">==</span> <span class="dv">854</span><span class="dt">L</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n =</span> <span class="fu">nrow</span>(dat_goal), <span class="at">mean =</span> <span class="fu">mean</span>(dat_goal<span class="sc">$</span>goal_free),</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>  <span class="at">sd =</span> <span class="fu">sd</span>(dat_goal<span class="sc">$</span>goal_free))</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt;           n        mean          sd </span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="co">#&gt; 995.0000000   1.9683031   0.5795922</span></span></code></pre></div>
+<p>For this second extension, all 995 cases contribute to the fit. It is
+a separate modelling illustration, not a held-out evaluation of the
+logistic model. We use a linear logit on the original mean-score scale
+and specify a normal slope prior with standard deviation 1.5 per
+one-point difference in the score. This is an illustrative
+specification, not an elicited prior or evidence of model adequacy.</p>
+<p>The following code is evaluated when the optional
+<code>rstanarm</code> backend is available.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>fit_log <span class="ot">&lt;-</span> <span class="fu">bruno_logistic</span>(event <span class="sc">~</span> goal_free, <span class="at">data =</span> dat_goal,</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>                          <span class="at">prior_scale =</span> <span class="fl">1.5</span>, <span class="at">intercept_scale =</span> <span class="fl">2.5</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>                          <span class="at">chains =</span> <span class="dv">4</span>, <span class="at">iter =</span> <span class="dv">2000</span>, <span class="at">seed =</span> <span class="dv">2026</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">summary</span>(fit_log, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.50</span>, <span class="fl">0.975</span>), <span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; Model Info:</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt;  function:     stan_glm</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt;  family:       binomial [logit]</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt;  formula:      event ~ goal_free</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt;  algorithm:    sampling</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt;  sample:       4000 (posterior sample size)</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt;  priors:       see help(&#39;prior_summary&#39;)</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt;  observations: 995</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt;  predictors:   2</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; Estimates:</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt;               mean   sd     2.5%   50%    97.5%</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; (Intercept)  3.493  0.325  2.867  3.491  4.141 </span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; goal_free   -0.817  0.145 -1.100 -0.817 -0.528 </span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co">#&gt; Fit Diagnostics:</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt;            mean   sd    2.5%   50%   97.5%</span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; mean_PPD 0.858  0.016 0.826  0.858 0.886  </span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co">#&gt; The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help(&#39;summary.stanreg&#39;)).</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a><span class="co">#&gt; MCMC diagnostics</span></span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt;               mcse  Rhat  n_eff</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; (Intercept)   0.007 1.000 1942 </span></span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co">#&gt; goal_free     0.003 1.000 1958 </span></span>
+<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="co">#&gt; mean_PPD      0.000 1.001 2708 </span></span>
+<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co">#&gt; log-posterior 0.026 1.004 1514 </span></span>
+<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a><span class="co">#&gt; For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).</span></span></code></pre></div>
+<p>The summary reports posterior means, standard deviations, medians and
+central 95% credible intervals for the regression coefficients. These
+intervals describe uncertainty in the coefficients under the specified
+model; they are distinct from the predictive intervals for future
+counts.</p>
+</div>
+<div id="sampling-diagnostics" class="section level3">
+<h3>Sampling diagnostics</h3>
+<p>Before interpreting the predictions, inspect the rank-normalised
+split Rhat and the bulk and tail effective sample sizes for the
+regression coefficients (Vehtari et al., 2021). The chain structure must
+be retained for these calculations. The Hamiltonian Monte Carlo
+diagnostics report divergent transitions, iterations reaching the
+maximum tree depth and the energy Bayesian fraction of missing
+information (E-BFMI) for each chain.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>coefficients <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;(Intercept)&quot;</span>, <span class="st">&quot;goal_free&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>draws <span class="ot">&lt;-</span> <span class="fu">as.array</span>(fit_log<span class="sc">$</span>model, <span class="at">pars =</span> coefficients)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>draws <span class="ot">&lt;-</span> draws[, , coefficients, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>mcmc_diagnostics <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">vapply</span>(<span class="fu">seq_along</span>(coefficients), <span class="cf">function</span>(j) {</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  z <span class="ot">&lt;-</span> draws[, , j]</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Rhat =</span> rstan<span class="sc">::</span><span class="fu">Rhat</span>(z),</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="at">bulk_ESS =</span> rstan<span class="sc">::</span><span class="fu">ess_bulk</span>(z),</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="at">tail_ESS =</span> rstan<span class="sc">::</span><span class="fu">ess_tail</span>(z))</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>}, <span class="fu">numeric</span>(<span class="dv">3</span>)))</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="fu">rownames</span>(mcmc_diagnostics) <span class="ot">&lt;-</span> coefficients</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="fu">round</span>(mcmc_diagnostics, <span class="dv">3</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;              Rhat bulk_ESS tail_ESS</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; (Intercept) 1.001 1957.148 1957.229</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; goal_free   1.001 1996.058 1962.924</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>stan_fit <span class="ot">&lt;-</span> fit_log<span class="sc">$</span>model<span class="sc">$</span>stanfit</span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>hmc_diagnostics <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">divergences =</span> rstan<span class="sc">::</span><span class="fu">get_num_divergent</span>(stan_fit),</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>                     <span class="at">max_treedepth =</span> rstan<span class="sc">::</span><span class="fu">get_num_max_treedepth</span>(stan_fit))</span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>hmc_diagnostics</span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt;   divergences max_treedepth </span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;             0             0</span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a>energy_bfmi <span class="ot">&lt;-</span> rstan<span class="sc">::</span><span class="fu">get_bfmi</span>(stan_fit)</span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="fu">round</span>(energy_bfmi, <span class="dv">3</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt; [1] 1.058 1.047 1.116 1.011</span></span></code></pre></div>
+<p>Rhat values close to one, sufficient effective sample sizes and the
+absence of problematic HMC diagnostics support the numerical reliability
+of the posterior approximation. They do not establish predictive
+adequacy. Model specification, prior sensitivity and predictive adequacy
+also require assessment in a substantive application. No causal
+interpretation of the association is warranted by this illustration.</p>
+</div>
+<div id="individual-and-common-profile-prediction" class="section level3">
+<h3>Individual and common-profile prediction</h3>
+<p>Consider a future case with a freedom-goal mean score of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">20/13</annotation></semantics></math>,
+approximately 1.54. This is an observed score value below 2. The
+individual predictive probability is the posterior mean of its
+conditional event probability.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>profile <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">goal_free =</span> <span class="dv">20</span> <span class="sc">/</span> <span class="dv">13</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>one <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_log, <span class="at">newdata =</span> profile)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>one<span class="sc">$</span>individual</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;   case probability</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; 1    1   0.9028612</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>one<span class="sc">$</span>distribution</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;   t probability</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; 1 0  0.09713884</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; 2 1  0.90286116</span></span></code></pre></div>
+<p>For 100 cases all sharing this profile, replicate the row. The count
+prediction integrates the common uncertainty in the regression
+coefficients across all 100 cases.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>common <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">goal_free =</span> <span class="fu">rep</span>(<span class="dv">20</span> <span class="sc">/</span> <span class="dv">13</span>, <span class="dv">100</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>pred_common <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_log, <span class="at">newdata =</span> common)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="fu">summary</span>(pred_common)</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;       mean variance       sd lower upper</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; 1 90.28612 10.02966 3.166963    84    96</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">plot</span>(pred_common)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="prediction-for-a-subgroup-with-heterogeneous-profiles" class="section level3">
+<h3>Prediction for a subgroup with heterogeneous profiles</h3>
+<p>A condition such as <code>goal_free &lt; 2</code> does not identify a
+single profile. In the observed sample, 548 participants satisfy this
+condition. To define a probability for a randomly selected future member
+of this subgroup, we adopt its observed score distribution as an
+illustrative, fixed distribution over profiles. Under that additional
+assumption the next-case probability is the weighted mean of the
+profile-specific predictive probabilities.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>subgroup <span class="ot">&lt;-</span> <span class="fu">subset</span>(freq, score_sum <span class="sc">&lt;</span> <span class="dv">26</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>weights <span class="ot">&lt;-</span> subgroup<span class="sc">$</span>non_event <span class="sc">+</span> subgroup<span class="sc">$</span>event</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>by_score <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_log,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>                    <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">goal_free =</span> subgroup<span class="sc">$</span>score_sum <span class="sc">/</span> <span class="dv">13</span>))</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="fu">weighted.mean</span>(by_score<span class="sc">$</span>individual<span class="sc">$</span>probability, weights)</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; [1] 0.9004252</span></span></code></pre></div>
+<p>Now suppose that 100 future cases have a prespecified mix of scores
+approximating the observed distribution within the subgroup. We
+construct a fixed design using the empirical quantiles at the midpoints
+of 100 equally sized probability intervals. The design is hypothetical;
+its scores are not 100 newly observed participants. The resulting
+prediction conditions on this particular composition, without
+integrating uncertainty about the distribution of future covariates.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>subgroup_scores <span class="ot">&lt;-</span> <span class="fu">rep</span>(subgroup<span class="sc">$</span>score_sum <span class="sc">/</span> <span class="dv">13</span>, weights)</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>future <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">goal_free =</span> <span class="fu">as.numeric</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="fu">quantile</span>(subgroup_scores, <span class="at">probs =</span> (<span class="fu">seq_len</span>(<span class="dv">100</span>) <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> <span class="dv">100</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>           <span class="at">type =</span> <span class="dv">1</span>, <span class="at">names =</span> <span class="cn">FALSE</span>)))</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="fu">table</span>(future<span class="sc">$</span>goal_free)</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt;                1 1.07692307692308 1.15384615384615 1.23076923076923 </span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt;                3                2                6                5 </span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; 1.30769230769231 1.38461538461538 1.46153846153846 1.53846153846154 </span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt;                8                8                9                8 </span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; 1.61538461538462 1.69230769230769 1.76923076923077 1.84615384615385 </span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt;               12                8               12               10 </span></span>
+<span id="cb11-13"><a href="#cb11-13" tabindex="-1"></a><span class="co">#&gt; 1.92307692307692 </span></span>
+<span id="cb11-14"><a href="#cb11-14" tabindex="-1"></a><span class="co">#&gt;                9</span></span>
+<span id="cb11-15"><a href="#cb11-15" tabindex="-1"></a>pred_het <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_log, <span class="at">newdata =</span> future)</span>
+<span id="cb11-16"><a href="#cb11-16" tabindex="-1"></a><span class="fu">summary</span>(pred_het)</span>
+<span id="cb11-17"><a href="#cb11-17" tabindex="-1"></a><span class="co">#&gt;       mean variance       sd lower upper</span></span>
+<span id="cb11-18"><a href="#cb11-18" tabindex="-1"></a><span class="co">#&gt; 1 90.04021 10.14048 3.184413    83    96</span></span>
+<span id="cb11-19"><a href="#cb11-19" tabindex="-1"></a><span class="fu">plot</span>(pred_het)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>Conditional on the regression coefficients, this count follows a
+Poisson-binomial law. Its posterior predictive distribution integrates
+the conditional count probabilities over the joint posterior draws. The
+predictive count mean equals the sum of the individual predictive
+probabilities.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="fu">c</span>(<span class="at">sum_individual =</span> <span class="fu">sum</span>(pred_het<span class="sc">$</span>individual<span class="sc">$</span>probability),</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="at">count_mean =</span> pred_het<span class="sc">$</span>statistics<span class="sc">$</span>mean)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt; sum_individual     count_mean </span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt;       90.04021       90.04021</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">sum</span>(pred_het<span class="sc">$</span>individual<span class="sc">$</span>probability),</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>                          pred_het<span class="sc">$</span>statistics<span class="sc">$</span>mean)))</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="fu">sum</span>(pred_het<span class="sc">$</span>distribution<span class="sc">$</span>probability[pred_het<span class="sc">$</span>distribution<span class="sc">$</span>t <span class="sc">&gt;=</span> <span class="dv">90</span>])</span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; [1] 0.5875151</span></span></code></pre></div>
+<p>The final quantity is the predictive probability of at least 90
+occurrences in the specified hypothetical sample of 100. The threshold
+is chosen solely for illustration. If future profiles are themselves
+random, their distribution and any uncertainty about it must also be
+specified and integrated. The package does not perform that additional
+integration.</p>
+</div>
+</div>
+<div id="reproducing-the-empirical-inputs" class="section level2">
+<h2>Reproducing the empirical inputs</h2>
+<p>The original records and analysis code are available from the <a href="https://osf.io/hjmyx/?view_only=75d4c3b152a7429fb22fd35fcf9119db">OSF
+repository</a> of Costantini et al. (2021). After extracting
+<code>data.csv</code> from the authors’ archive, the following code
+reproduces the partition and the aggregate frequency table. It is not
+executed during vignette construction. No external data or network
+access are required to build the vignette.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">read.csv2</span>(<span class="st">&quot;data.csv&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>items <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;Goal_&quot;</span>, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">9</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">19</span>, <span class="dv">23</span>))</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(dat) <span class="sc">==</span> <span class="dv">995</span><span class="dt">L</span>, <span class="fu">all</span>(dat<span class="sc">$</span>Behav_9 <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">vapply</span>(dat[items], <span class="cf">function</span>(x) <span class="fu">all</span>(x <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>), <span class="fu">logical</span>(<span class="dv">1</span>))))</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(dat<span class="sc">$</span>Behav_9 <span class="sc">==</span> <span class="dv">5</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(y) <span class="sc">==</span> <span class="dv">854</span><span class="dt">L</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>, <span class="at">kind =</span> <span class="st">&quot;Mersenne-Twister&quot;</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>         <span class="at">normal.kind =</span> <span class="st">&quot;Inversion&quot;</span>, <span class="at">sample.kind =</span> <span class="st">&quot;Rejection&quot;</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a>i <span class="ot">&lt;-</span> <span class="fu">sample.int</span>(<span class="fu">length</span>(y), <span class="dv">100</span><span class="dt">L</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" tabindex="-1"></a><span class="fu">c</span>(<span class="at">training_events =</span> <span class="fu">sum</span>(y[i]), <span class="at">comparison_events =</span> <span class="fu">sum</span>(y[<span class="sc">-</span>i]))</span>
+<span id="cb13-11"><a href="#cb13-11" tabindex="-1"></a><span class="fu">table</span>(<span class="at">score_sum =</span> <span class="fu">rowSums</span>(dat[items]), <span class="at">event =</span> <span class="fu">factor</span>(y, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>))</span></code></pre></div>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Costantini, G., Di Sarno, M., Preti, E., Richetin, J., &amp;
+Perugini, M. (2021). Would you rather be safe or free? Motivational and
+behavioral aspects in COVID-19 mitigation. <em>Frontiers in Psychology,
+12</em>, Article 635406. <a href="https://doi.org/10.3389/fpsyg.2021.635406" class="uri">https://doi.org/10.3389/fpsyg.2021.635406</a></p>
+<p>Gianeselli, I. (2026). How likely are your future participants to
+meet the same measurement criterion? The R package bruno. <em>Applied
+Psychological Measurement</em>. Advance online publication. <a href="https://doi.org/10.1177/01466216261490071" class="uri">https://doi.org/10.1177/01466216261490071</a></p>
+<p>Gneiting, T., &amp; Raftery, A. E. (2007). Strictly proper scoring
+rules, prediction, and estimation. <em>Journal of the American
+Statistical Association, 102</em>(477), 359–378. <a href="https://doi.org/10.1198/016214506000001437" class="uri">https://doi.org/10.1198/016214506000001437</a></p>
+<p>Hong, Y. (2013). On computing the distribution function for the
+Poisson binomial distribution. <em>Computational Statistics &amp; Data
+Analysis, 59</em>, 41–51. <a href="https://doi.org/10.1016/j.csda.2012.10.006" class="uri">https://doi.org/10.1016/j.csda.2012.10.006</a></p>
+<p>Stan Development Team. (n.d.). <em>rstanarm: Bayesian applied
+regression modeling via Stan</em> [R package]. <a href="https://mc-stan.org/rstanarm/" class="uri">https://mc-stan.org/rstanarm/</a></p>
+<p>Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., &amp; Bürkner,
+P.-C. (2021). Rank-normalization, folding, and localization: An improved
+Rhat for assessing convergence of MCMC (with discussion). <em>Bayesian
+Analysis, 16</em>(2), 667–718. <a href="https://doi.org/10.1214/20-BA1221" class="uri">https://doi.org/10.1214/20-BA1221</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

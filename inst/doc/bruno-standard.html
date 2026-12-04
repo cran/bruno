@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Irene Gianeselli" />
+
+
+<title>bruno: Standard Applications</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">bruno: Standard Applications</h1>
+<h4 class="author">Irene Gianeselli</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#predictive-specification" id="toc-predictive-specification">Predictive specification</a></li>
+<li><a href="#published-application-avoidance-of-gatherings" id="toc-published-application-avoidance-of-gatherings">Published
+application: avoidance of gatherings</a></li>
+<li><a href="#sensitivity-to-the-initial-assessment" id="toc-sensitivity-to-the-initial-assessment">Sensitivity to the
+initial assessment</a></li>
+<li><a href="#planning-a-subsequent-phase" id="toc-planning-a-subsequent-phase">Planning a subsequent
+phase</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul>
+</div>
+
+<div id="predictive-specification" class="section level2">
+<h2>Predictive specification</h2>
+<p>A measurement-defined event is specified before the recurrence
+analysis. The event can arise from a criterion, a response category or a
+measurement-based classification. Its meaning belongs to the research
+design; the recurrence calculation does not establish measurement
+validity, causal effects or intervention efficacy.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>i</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">E_i\in\{0,1\}</annotation></semantics></math>
+denote the event indicator for case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+For an indefinitely extendible exchangeable binary sequence, de
+Finetti’s (1937) representation expresses the joint law as a mixture of
+Bernoulli laws. The beta mixing distribution is a further parametric
+specification, not a consequence of the representation theorem. Under
+the model adopted in <code>bruno()</code>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∼</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>i</mi></msub><mo>∣</mo><mi>p</mi><mover><mo>∼</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></mover><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+p\sim\mathrm{Beta}(a,b),\qquad
+E_i\mid p\overset{\mathrm{iid}}{\sim}\mathrm{Bernoulli}(p),
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>τ</mi></mrow><annotation encoding="application/x-tex">a=\mu_0\tau</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>μ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">b=(1-\mu_0)\tau</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>μ</mi><mn>0</mn></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\mu_0&lt;1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau&gt;0</annotation></semantics></math>.
+Exchangeability must be justified for the intended predictive class. It
+is not inferred by the software.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+denote the observed binary indicators, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msub><mi>E</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s=\sum_{i=1}^{n}E_i</annotation></semantics></math>.
+The likelihood is proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>s</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p^s(1-p)^{n-s}</annotation></semantics></math>,
+giving the conditional assessment</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∣</mo><mi>D</mi><mo>∼</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>α</mi><mo>*</mo></msup><mo>,</mo><msup><mi>β</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>α</mi><mo>*</mo></msup><mo>=</mo><mi>a</mi><mo>+</mo><mi>s</mi><mo>,</mo><mspace width="1.0em"></mspace><msup><mi>β</mi><mo>*</mo></msup><mo>=</mo><mi>b</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p\mid D\sim\mathrm{Beta}(\alpha^*,\beta^*),\qquad
+\alpha^*=a+s,\quad\beta^*=b+(n-s).
+</annotation></semantics></math></p>
+<p>The probability assigned to occurrence in the next comparable case is
+the conditional mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>α</mi><mo>*</mo></msup><mrow><msup><mi>α</mi><mo>*</mo></msup><mo>+</mo><msup><mi>β</mi><mo>*</mo></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q=P(E_{n+1}=1\mid D)=\frac{\alpha^*}{\alpha^*+\beta^*}.
+</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+future cases, the count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><msub><mi>E</mi><mrow><mi>n</mi><mo>+</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T=\sum_{j=1}^m E_{n+j}</annotation></semantics></math>
+is conditionally binomial given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+Integrating its mass function against the conditional beta density
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>=</mo><mi>t</mi><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mfrac><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>α</mi><mo>*</mo></msup><mo>+</mo><mi>t</mi><mo>,</mo><msup><mi>β</mi><mo>*</mo></msup><mo>+</mo><mi>m</mi><mo>−</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>α</mi><mo>*</mo></msup><mo>,</mo><msup><mi>β</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(T=t\mid D)={m\choose t}\frac{B(\alpha^*+t,\beta^*+m-t)}
+{B(\alpha^*,\beta^*)},\qquad t=0,\ldots,m.
+</annotation></semantics></math></p>
+<p>The calculation is analytical and requires no posterior
+simulation.</p>
+</div>
+<div id="published-application-avoidance-of-gatherings" class="section level2">
+<h2>Published application: avoidance of gatherings</h2>
+<p>Gianeselli (2026) illustrated the procedure using Study 2 of
+Costantini et al. (2021). The event was a response of 5 to item
+<code>Behav_9</code> of the COVID-19 Behaviors Questionnaire, indicating
+self-reported avoidance of gatherings always or almost always. Among 995
+participants, 854 met this criterion. The question concerned recurrence
+in a further sample of 20 participants judged comparable with those
+observed.</p>
+<p>The individual-level data are available through the <a href="https://osf.io/hjmyx/?view_only=75d4c3b152a7429fb22fd35fcf9119db">original
+OSF repository</a>. This vignette reproduces the analytical calculation
+using only the published sufficient statistics. The vector below encodes
+the reported counts; it does not contain original case records,
+participant order, covariates or identifiers. The beta-binomial
+calculation depends only on the two counts, so the representation is
+sufficient for reproducing the published result. No internet access is
+needed to build this vignette.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">995</span><span class="dt">L</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="dv">854</span><span class="dt">L</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>event_status <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="dt">L</span>, <span class="dv">0</span><span class="dt">L</span>), <span class="at">times =</span> <span class="fu">c</span>(s, n <span class="sc">-</span> s))</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">event =</span> event_status, <span class="at">mu0 =</span> <span class="fl">0.50</span>, <span class="at">tau =</span> <span class="dv">2</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>             <span class="at">future_n =</span> <span class="dv">20</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="fu">summary</span>(fit)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; Predictive recurrence of a measurement-defined event</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; Interval level: 95% </span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; Cases: total = 995 ; analysed = 995 ; excluded = 0 </span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt; Observed cases: 995 </span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; Event occurrences: 854 </span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt; Observed recurrence: 0.8583 </span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt; mu0: 0.5 </span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co">#&gt; tau: 2 </span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt; Conditional beta: Beta(855, 142) </span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt; Next-case probability: 0.8576 </span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt; Conditional interval: [0.8352, 0.8786] </span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt; Predictive interval for T: [14, 20]</span></span></code></pre></div>
+<p>The conditional assessment is Beta(855, 142). The next-case
+predictive probability is .8576, and the central 95% interval for the
+beta assessment is [.8352, .8786]. The central 95% predictive interval
+for the count among 20 further comparable cases is 14–20. These
+reproduce the published values.</p>
+<p>The next-case probability concerns the declared event, not the
+probability that a participant belongs to an underlying latent category.
+The interval for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+describes the conditional beta assessment. The count interval refers to
+the future number of event-positive cases. Its actual predictive
+coverage can be obtained from the full distribution.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">sum</span>(pred<span class="sc">$</span>probability[pred<span class="sc">$</span>t <span class="sc">&gt;=</span> <span class="dv">14</span> <span class="sc">&amp;</span> pred<span class="sc">$</span>t <span class="sc">&lt;=</span> <span class="dv">20</span>])</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 0.982193</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">plot</span>(pred<span class="sc">$</span>t, pred<span class="sc">$</span>probability, <span class="at">type =</span> <span class="st">&quot;h&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Number of event-positive cases among 20&quot;</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Predictive probability&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkAAAAFsCAMAAAATwvbUAAAAaVBMVEUAAAAAADoAAGYAOjoAOpAAZrY6AAA6ADo6AGY6OgA6Ojo6kNtmAABmADpmZmZmkJBmtrZmtv+QOgCQkGaQtpCQ2/+2ZgC2tma225C2/7a2///bkDrb/7bb////tmb/25D//7b//9v///8/laGCAAAACXBIWXMAAA7DAAAOwwHHb6hkAAANZklEQVR4nO2dDXvjqBVGnenEs2283XW2cdtxR3b0/39kBegziWNZL6CLc87zTDbjRVxhnUGAEGxqAIHN2icAZYNAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIIFAIBFZoA3cCXkFuj0u2CazQKmyg7VAIJBAIJBAIJBAIJBAIKiVPjECAQLBbD50BYFgLggEEggEEggEEggEEggEEggEEggEEggEEggEEggEEgYEOu82T8vj3RwXomJAoLo+bjayQwi0DiYEqq879Poc3r349lONC1GxIlBQ6KIex86u6pJmCLQORgSqGnv2TTXz/deHaV+fe22OF5Ig0DpYEKhpRW+CFtWFKui823e/XkqCQOtgQKDz7uHlSlpqILNYEOj34M+lusVx3LRVEG0gYxgS6PiJQP4257hQ/yDQWqwu0GFYHkEaCkKgdVhdoKEG0kCgdTAg0CyOvp9fX77RIdA6FCLQsemonXePNQJZY22Bzrunrn18eRy67cb7cUYEssXaAs2jG0g8fP+FQLYoQ6B+IPHwiEC2KEOg/sbV3O6mArFG4sqsLVDfAPq0DTQMRb8+UwOZYm2BooFA64BAIFGcQDSibbG2QPPGgWLGhaisLVA0EGgdEAgkTAjkb2IXZ/p4eCvDKBYEqvwYz/Gzia28lWEVAwJ1zykOl+sg5kSbxYBA3ZPST+ZE81aGWQwI9Pr86P97qW6pqYEMY0Cgtl1Tfd4G4q0Mm6wt0NyHqbyVYZS1BYoGAq0DAoGEBYG62xPPwgrEgkBupvNjfdruP0kdLy5ExYBA591TXbn3LT5/mBErLkTFhED7+vTbT/8nQ1yIigGB3Cihe70ZgUrEgEB+kuHhiVuYdea7krsbf3h8/75OsriwFLsCxQCBkoNAIGFXoBkzEuPFhaWYFWjGjMSIcWEpVgWaMSMxZlxYilWBZsxIjBkXlmJVoBkzEmPGhaVYFWjOjMSIcWEpJgWaOyMxXlxYiijQTKsYB7pbEAgk7Ap02jY3MK0JhEDpMStQaET3b+7cBGsk5sOqQN1AIt1441gViIHEQrAqEDVQIVgVSGoD3R4XlmJWIHphZWBXoBggUHKsCjRau0UAgZJjVaDR6lECCJQcqwKJ/fdb48JSrArEQuOFYFWgOCBQchAIJOwKxGs9RWBWoDCZldd6rGNVoNfnfkfduccqcWEpVgVyS7s4eBpvHKsCdTUQT+ONY1Wg7tVmnsYbx6pAcd7sQaDkWBUoDgiUHAQCiaIFYsfC9SlZIHYsNEDBArFfmAUKFogdCy1gV6CmI//91+GTia3UQBYwK1D18NJo4bbMuAg7FhrAqkCuenH1ypEdC21jVSDXwHEC8TDVOFYF6mogpnMYx6pAbRuIh6nWMStQaODwarN17Ap0lRkP7BEoOQUL1LSTrrWwESg5VgU67x6vp+5WI9fjwlKsClQf5rSAqo/b2KyRmA+zAtVOj4YZFVGEuLAUywLVc5o5ceLCUiwL5GsgaZkgBEqOVYH8ZMPZo0CXnpghUHKsCjSrFxYvLizFqkBxQKCIfHytEQhmUpBA593TrBXKeCsjJwUJNBPeyshKWQLNWJ2DOdF5KVOgT6a08lZGXkoS6DA8zbo8kEgNlJeSBBpqoM/grYyslCXQLHgrIyelCeSm01+sWm7PDlQKEyi8jiE+0UCgiJQlEFtemqMsgfotLxHICmUJ1HaxTlvmA1mhMIHY8tIapQkUAwSKCAKBBAKBREECzZ0PFC8uXKcggaKBQBFBIJAoSKA4G2XcEheuU5BAjvActWLHQjOUJVC38Ab7hZmhLIF4mGqOsgTqHqayyKYZyhKo27GQNpAZChOIfeOtUZpAMUCgiCAQSJQm0NXdej7JhTUSE1CYQDN264kYF66TT6D3Hy7rxl/drWd+dqBTlkDs1mOOsgRitx5zlCUQu/WYozCB2K3HGqUJFAMEikhZAo0W/xFAoGXcMGRjVaDR8mMCCLSMOxBI7L/fGhcm3IFAvNazJncgUBwQaBkIlCa7L0P5Ah2bm1eEVjQCLaN4gdxM1tNWNwiBllG6QGEQSHuj57a4MKF0gcIgUISOPAItA4FujQsTEOjWuDABgW6NCxMQ6Na4MKF8geYt78KOhYkoXaCZsGNhKr6GQOwXloyvIRA7FibjawhEDRQD8VqXLBA7FsbgKwvEjoUR+NIC5c7uHkGgjNndI19aIAYSdb6yQAwkRuALC0Q3/kZSXOuSBWIg8UYQaAo10GXyXNZ8kTIPJF5eI/Hj72D+mYjHZwuPQLNgIPGrwDgQSCAQSKQW6NJargh0J1ADgQQCgcRqAsGdkEagqw9TxfwV7jBSCUWK/DBVy1/iDiOVUKTIjzKk/DXuMFIJRYr8MFXKX+MOI5VQJGogw5FKKFKch6mR8pe4w0glFCnyw1Qxf4U7jFRCkVKfYwnfgdlIJRQJgQxHKqFIPHsACQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCiaQCVZvNw0vKAB1hntJj+kCn3/xU3vQFC4GSl8u/ZuMnBy4tUkqBquaMqiwGnX5k8bS5oH4uePqCtYFSl+v1uSnF0Rm6uEgJBQpTqA8Z6oUYG1XNChPeiEtfsDZQ8nKFfZaP334uL1JCgfqzSxei45jDUjcT3F/R5AXrAuUq18PL8iKlFMjXv1kqh8M/ult5YoJAGQoWcs9TrsO3n8uLlFCgcEvN0Qg679ws/0MGg/xXnKNgPlCecrlXbJYX6S4EauNlqOvyCvTu1ySRuja0OYEy3sJCvO3+eiKRzLcwT9pyhVf8TN7CMjaiQ7wMffk8jeh6KlDKcrXrZZhsROfrxofiZ7uF5SjYyNSU5ereNTbZjc84kOhLnq0RnaNgbS8scblO2y5viwOJzu9MjzLqQ9PdTd8C6muD9AVrAyUu1zG8qe7KsrRIPEwFCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCQQCCfsCvT63r4lf2Gt81vI5x7krxVVXMzvv9j6Z/+866IvzxqMEgcJCyYpA593MFS5mWrGiPHWUxXnjUYJAf/MrLGkCzbzgRQgUYXHeeJQg0KNf7bYRyF+35sdp++euqcNPW7f2yWn7x7at0I+hZj///temXZSp8p+4hO0Hx/YDv3KT/4ccDtm5HPcuYfD09ONf2+E2EZaB2/q1Vnz8Jtn/3H/fZFP3MfwZt2uztAf25zd8UA+pJmXqg7bnFZI9/DWubKTFeeNRhEBenIlA/po1X1zz5fm/+JWSju0vYXFTR+Uv+ONQY7RJmjxrn+NwiMvx4aVP2FzIvT+8z8NfreYvLkn75102fQx3z3Q1Q/gfbS5dqv4Dx5BqVKbRiYfzckvxNh+OBZIW541HEQLVx8aIiUBP7epazbUIF6751kNDp+p+qbuF26rBiz6Ju0jNX6aHNJmNBPK5fv/V59Fdp5FA9dtshhiuHnwJd5vhwDbV+Ir3qSZlGp14V0hfC40E0hbnjUcZArkvdCLQvm0J9N+tu8L+i5xasJ9+Mkny7pDmx5tD+9uET9IJsp/8GWczHBmowj0vHDgKNq0zqnAnflem0XkNS+v1x0iL88ajDIHcv9uLAvl6vPlZhfXaNm8tGHnRJ3F3jibD6SETgX6016bPI3Sep/K8zWY4svYtnm//cUe3Bw6p2g8mqT4QqDuf5sfxjUDq4rzxKESg+vA0swaqR32kCzWQ/+3bf0PtMTqkvWC+qftGoK5aOYTbYS/Qm2zqUdLhJNsDpzVFezvqU91UA8mL88ajFIFOP/7uBBq1CIYvu22t9N70v3zQBupuL+fdP337ZXzI9Bbme8ijNlCXbiLQm2xCktAGCovab4YA075/+7c+1aRM0xPv/sn41rRDX5w3HqUI1HRj3cV0fzZvBXKjae4r9d/vYdSV+rgXFv7xH3xPe3KIv8ht+3vItcvDO1R1NdBTm+c0mz5Gc9Lu/M67rqlbtb2pviqqhhrIp5qUaXri7se4FxZhcd54FCOQ75u7Hfz+fHcL+6MdO/E3n2mF0A+ndJ+0Sfq6YXyIv1DdONCQazcOVIUFcUPbx48DvctmiPHYLpx78B62Dxy6VP0H9ZBqKtDkxNuIm2//7hcZVhfnjYd9gdYhx8YbN7Nuc/ljEOhjjAnkT2f2E72cINDHGBMojAHYOqUAAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoEEAoHE/wH+8FfKuWQOlQAAAABJRU5ErkJggg==" /><!-- --></p>
+<p>If the original dataset has been downloaded and imported into a data
+frame <code>dat</code> with the original variable names, the same
+analysis can be performed directly. The following code is provided for
+local execution; it is not evaluated when this vignette is built.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="st">&quot;Behav_9&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(dat), <span class="fu">is.numeric</span>(dat<span class="sc">$</span>Behav_9))</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(dat<span class="sc">$</span>Behav_9[<span class="sc">!</span><span class="fu">is.na</span>(dat<span class="sc">$</span>Behav_9)] <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>fit_original <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">data =</span> dat, <span class="at">event =</span> Behav_9 <span class="sc">==</span> <span class="dv">5</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>                      <span class="at">mu0 =</span> <span class="fl">0.50</span>, <span class="at">tau =</span> <span class="dv">2</span>, <span class="at">future_n =</span> <span class="dv">20</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="fu">summary</span>(fit_original)</span></code></pre></div>
+</div>
+<div id="sensitivity-to-the-initial-assessment" class="section level2">
+<h2>Sensitivity to the initial assessment</h2>
+<p>The initial mean and concentration should be elicited or justified
+for the intended application. They are not estimated from the same
+recurrence information in this workflow. The following deliberately
+hypothetical alternatives show how sensitivity can be examined. They do
+not represent prior information elicited from the authors of the
+original study.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>settings <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">mu0 =</span> <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.7</span>, <span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.7</span>),</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>                       <span class="at">tau =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">20</span>), <span class="at">each =</span> <span class="dv">3</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(settings)), <span class="cf">function</span>(i) {</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">bruno</span>(<span class="at">event =</span> event_status, <span class="at">mu0 =</span> settings<span class="sc">$</span>mu0[i],</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>             <span class="at">tau =</span> settings<span class="sc">$</span>tau[i], <span class="at">future_n =</span> <span class="dv">20</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>  r <span class="ot">&lt;-</span> <span class="fu">summary</span>(f)<span class="sc">$</span>results[[<span class="dv">1</span><span class="dt">L</span>]]</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  <span class="fu">data.frame</span>(settings[i, ], <span class="at">next_probability =</span> r<span class="sc">$</span>next_probability,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>             <span class="at">lower =</span> <span class="fu">unname</span>(r<span class="sc">$</span>predictive_interval[<span class="dv">1</span><span class="dt">L</span>]),</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>             <span class="at">upper =</span> <span class="fu">unname</span>(r<span class="sc">$</span>predictive_interval[<span class="dv">2</span><span class="dt">L</span>]))</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>})</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">do.call</span>(rbind, results), <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="right">mu0</th>
+<th align="right">tau</th>
+<th align="right">next_probability</th>
+<th align="right">lower</th>
+<th align="right">upper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">0.3</td>
+<td align="right">2</td>
+<td align="right">0.8572</td>
+<td align="right">14</td>
+<td align="right">20</td>
+</tr>
+<tr class="even">
+<td align="right">0.5</td>
+<td align="right">2</td>
+<td align="right">0.8576</td>
+<td align="right">14</td>
+<td align="right">20</td>
+</tr>
+<tr class="odd">
+<td align="right">0.7</td>
+<td align="right">2</td>
+<td align="right">0.8580</td>
+<td align="right">14</td>
+<td align="right">20</td>
+</tr>
+<tr class="even">
+<td align="right">0.3</td>
+<td align="right">20</td>
+<td align="right">0.8473</td>
+<td align="right">13</td>
+<td align="right">20</td>
+</tr>
+<tr class="odd">
+<td align="right">0.5</td>
+<td align="right">20</td>
+<td align="right">0.8512</td>
+<td align="right">14</td>
+<td align="right">20</td>
+</tr>
+<tr class="even">
+<td align="right">0.7</td>
+<td align="right">20</td>
+<td align="right">0.8552</td>
+<td align="right">14</td>
+<td align="right">20</td>
+</tr>
+</tbody>
+</table>
+<p>The relative weight of the initial mean in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mi>τ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tau/(n+\tau)</annotation></semantics></math>.
+For these data, the observed information dominates the illustrative
+assessments. With fewer observed cases, the same initial specifications
+may have a much greater effect.</p>
+</div>
+<div id="planning-a-subsequent-phase" class="section level2">
+<h2>Planning a subsequent phase</h2>
+<p>Suppose, for illustration, that a subsequent phase needs at least 16
+event-positive cases. For any proposed future sample size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+the relevant quantity is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>≥</mo><mn>16</mn><mo>∣</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(T\geq16\mid D)</annotation></semantics></math>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>planning <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">future_n =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>planning<span class="sc">$</span>probability_at_least_16 <span class="ot">&lt;-</span> <span class="fu">vapply</span>(planning<span class="sc">$</span>future_n,</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="cf">function</span>(m) {</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit, <span class="at">future_n =</span> m)</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="fu">sum</span>(d<span class="sc">$</span>probability[d<span class="sc">$</span>t <span class="sc">&gt;=</span> <span class="dv">16</span>])</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  }, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(planning, <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th align="right">future_n</th>
+<th align="right">probability_at_least_16</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">20</td>
+<td align="right">0.8529</td>
+</tr>
+<tr class="even">
+<td align="right">25</td>
+<td align="right">0.9983</td>
+</tr>
+<tr class="odd">
+<td align="right">30</td>
+<td align="right">1.0000</td>
+</tr>
+</tbody>
+</table>
+<p>A target count and a required predictive probability must be chosen
+by the researcher. The illustrative threshold of 16 was not a
+requirement of the original study. This analysis addresses the
+feasibility of obtaining enough event-positive cases. It does not
+determine the power of a subsequent inferential test. The relevance of
+the observed participants to a new setting must also be reconsidered;
+changes in pandemic conditions, recruitment and measurement could
+invalidate the predictive specification.</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Costantini, G., Di Sarno, M., Preti, E., Richetin, J., &amp;
+Perugini, M. (2021). Would you rather be safe or free? Motivational and
+behavioral aspects in COVID-19 mitigation. <em>Frontiers in Psychology,
+12</em>, Article 635406. <a href="https://doi.org/10.3389/fpsyg.2021.635406" class="uri">https://doi.org/10.3389/fpsyg.2021.635406</a></p>
+<p>de Finetti, B. (1937). La prévision: Ses lois logiques, ses sources
+subjectives. <em>Annales de l’Institut Henri Poincaré, 7</em>(1),
+1–68.</p>
+<p>Gianeselli, I. (2026). How likely are your future participants to
+meet the same measurement criterion? The R package bruno. <em>Applied
+Psychological Measurement</em>. Advance online publication. <a href="https://doi.org/10.1177/01466216261490071" class="uri">https://doi.org/10.1177/01466216261490071</a></p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+---
+title: "bruno: Standard Applications"
+author: "Irene Gianeselli"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    math_method: mathml
+    fig_width: 6
+    fig_height: 3.8
+vignette: >
+  %\VignetteIndexEntry{bruno: Standard Applications}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", error = FALSE)
+library(bruno)
+```
+
+## Predictive specification
+
+A measurement-defined event is specified before the recurrence analysis. The event can arise from a criterion, a response category or a measurement-based classification. Its meaning belongs to the research design; the recurrence calculation does not establish measurement validity, causal effects or intervention efficacy.
+
+Let $E_i\in\{0,1\}$ denote the event indicator for case $i$. For an indefinitely extendible exchangeable binary sequence, de Finetti's (1937) representation expresses the joint law as a mixture of Bernoulli laws. The beta mixing distribution is a further parametric specification, not a consequence of the representation theorem. Under the model adopted in `bruno()`,
+
+$$
+p\sim\mathrm{Beta}(a,b),\qquad
+E_i\mid p\overset{\mathrm{iid}}{\sim}\mathrm{Bernoulli}(p),
+$$
+
+where $a=\mu_0\tau$, $b=(1-\mu_0)\tau$, $0<\mu_0<1$ and $\tau>0$. Exchangeability must be justified for the intended predictive class. It is not inferred by the software.
+
+Let $D$ denote the observed binary indicators, with $s=\sum_{i=1}^{n}E_i$. The likelihood is proportional to $p^s(1-p)^{n-s}$, giving the conditional assessment
+
+$$
+p\mid D\sim\mathrm{Beta}(\alpha^*,\beta^*),\qquad
+\alpha^*=a+s,\quad\beta^*=b+(n-s).
+$$
+
+The probability assigned to occurrence in the next comparable case is the conditional mean of $p$:
+
+$$
+q=P(E_{n+1}=1\mid D)=\frac{\alpha^*}{\alpha^*+\beta^*}.
+$$
+
+For $m$ future cases, the count $T=\sum_{j=1}^m E_{n+j}$ is conditionally binomial given $p$. Integrating its mass function against the conditional beta density gives
+
+$$
+P(T=t\mid D)={m\choose t}\frac{B(\alpha^*+t,\beta^*+m-t)}
+{B(\alpha^*,\beta^*)},\qquad t=0,\ldots,m.
+$$
+
+The calculation is analytical and requires no posterior simulation.
+
+## Published application: avoidance of gatherings
+
+Gianeselli (2026) illustrated the procedure using Study 2 of Costantini et al. (2021). The event was a response of 5 to item `Behav_9` of the COVID-19 Behaviors Questionnaire, indicating self-reported avoidance of gatherings always or almost always. Among 995 participants, 854 met this criterion. The question concerned recurrence in a further sample of 20 participants judged comparable with those observed.
+
+The individual-level data are available through the [original OSF repository](https://osf.io/hjmyx/?view_only=75d4c3b152a7429fb22fd35fcf9119db). This vignette reproduces the analytical calculation using only the published sufficient statistics. The vector below encodes the reported counts; it does not contain original case records, participant order, covariates or identifiers. The beta-binomial calculation depends only on the two counts, so the representation is sufficient for reproducing the published result. No internet access is needed to build this vignette.
+
+```{r apm-data}
+n <- 995L
+s <- 854L
+event_status <- rep(c(1L, 0L), times = c(s, n - s))
+fit <- bruno(event = event_status, mu0 = 0.50, tau = 2,
+             future_n = 20)
+summary(fit)
+```
+
+The conditional assessment is Beta(855, 142). The next-case predictive probability is .8576, and the central 95% interval for the beta assessment is [.8352, .8786]. The central 95% predictive interval for the count among 20 further comparable cases is 14--20. These reproduce the published values.
+
+```{r verify-apm, include=FALSE}
+r <- summary(fit)$results[[1L]]
+stopifnot(r$conditional_alpha == 855, r$conditional_beta == 142,
+          round(r$next_probability, 4) == 0.8576,
+          all(round(r$conditional_interval, 4) == c(0.8352, 0.8786)),
+          all(r$predictive_interval == c(14, 20)))
+```
+
+The next-case probability concerns the declared event, not the probability that a participant belongs to an underlying latent category. The interval for $p$ describes the conditional beta assessment. The count interval refers to the future number of event-positive cases. Its actual predictive coverage can be obtained from the full distribution.
+
+```{r apm-predict}
+pred <- predict(fit)
+sum(pred$probability[pred$t >= 14 & pred$t <= 20])
+plot(pred$t, pred$probability, type = "h", lwd = 2,
+     xlab = "Number of event-positive cases among 20",
+     ylab = "Predictive probability")
+```
+
+If the original dataset has been downloaded and imported into a data frame `dat` with the original variable names, the same analysis can be performed directly. The following code is provided for local execution; it is not evaluated when this vignette is built.
+
+```{r apm-original, eval=FALSE, purl=FALSE}
+stopifnot("Behav_9" %in% names(dat), is.numeric(dat$Behav_9))
+stopifnot(all(dat$Behav_9[!is.na(dat$Behav_9)] %in% 1:5))
+fit_original <- bruno(data = dat, event = Behav_9 == 5,
+                      mu0 = 0.50, tau = 2, future_n = 20)
+summary(fit_original)
+```
+
+## Sensitivity to the initial assessment
+
+The initial mean and concentration should be elicited or justified for the intended application. They are not estimated from the same recurrence information in this workflow. The following deliberately hypothetical alternatives show how sensitivity can be examined. They do not represent prior information elicited from the authors of the original study.
+
+```{r sensitivity}
+settings <- data.frame(mu0 = c(0.3, 0.5, 0.7, 0.3, 0.5, 0.7),
+                       tau = rep(c(2, 20), each = 3))
+results <- lapply(seq_len(nrow(settings)), function(i) {
+  f <- bruno(event = event_status, mu0 = settings$mu0[i],
+             tau = settings$tau[i], future_n = 20)
+  r <- summary(f)$results[[1L]]
+  data.frame(settings[i, ], next_probability = r$next_probability,
+             lower = unname(r$predictive_interval[1L]),
+             upper = unname(r$predictive_interval[2L]))
+})
+knitr::kable(do.call(rbind, results), digits = 4)
+```
+
+The relative weight of the initial mean in $q$ is $\tau/(n+\tau)$. For these data, the observed information dominates the illustrative assessments. With fewer observed cases, the same initial specifications may have a much greater effect.
+
+## Planning a subsequent phase
+
+Suppose, for illustration, that a subsequent phase needs at least 16 event-positive cases. For any proposed future sample size $m$, the relevant quantity is $P(T\geq16\mid D)$.
+
+```{r planning}
+planning <- data.frame(future_n = c(20, 25, 30))
+planning$probability_at_least_16 <- vapply(planning$future_n,
+  function(m) {
+    d <- predict(fit, future_n = m)
+    sum(d$probability[d$t >= 16])
+  }, numeric(1))
+knitr::kable(planning, digits = 4)
+```
+
+A target count and a required predictive probability must be chosen by the researcher. The illustrative threshold of 16 was not a requirement of the original study. This analysis addresses the feasibility of obtaining enough event-positive cases. It does not determine the power of a subsequent inferential test. The relevance of the observed participants to a new setting must also be reconsidered; changes in pandemic conditions, recruitment and measurement could invalidate the predictive specification.
+
+## References
+
+Costantini, G., Di Sarno, M., Preti, E., Richetin, J., & Perugini, M. (2021). Would you rather be safe or free? Motivational and behavioral aspects in COVID-19 mitigation. *Frontiers in Psychology, 12*, Article 635406. <https://doi.org/10.3389/fpsyg.2021.635406>
+
+de Finetti, B. (1937). La prévision: Ses lois logiques, ses sources subjectives. *Annales de l'Institut Henri Poincaré, 7*(1), 1--68.
+
+Gianeselli, I. (2026). How likely are your future participants to meet the same measurement criterion? The R package bruno. *Applied Psychological Measurement*. Advance online publication. <https://doi.org/10.1177/01466216261490071>

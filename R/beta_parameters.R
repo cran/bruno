@@ -37,7 +37,7 @@ beta_parameters <- function(mu0,
                             s,
                             n) {
 
-  if (!is.numeric(mu0) ||
+  if (!is_real_vector(mu0) ||
       length(mu0) != 1L ||
       is.na(mu0) ||
       !is.finite(mu0) ||
@@ -49,7 +49,7 @@ beta_parameters <- function(mu0,
     )
   }
 
-  if (!is.numeric(tau) ||
+  if (!is_real_vector(tau) ||
       length(tau) != 1L ||
       is.na(tau) ||
       !is.finite(tau) ||
@@ -60,7 +60,7 @@ beta_parameters <- function(mu0,
     )
   }
 
-  if (!is.numeric(n) ||
+  if (!is_real_vector(n) ||
       length(n) != 1L ||
       is.na(n) ||
       !is.finite(n) ||
@@ -72,7 +72,7 @@ beta_parameters <- function(mu0,
     )
   }
 
-  if (!is.numeric(s) ||
+  if (!is_real_vector(s) ||
       length(s) != 1L ||
       is.na(s) ||
       !is.finite(s) ||
@@ -88,8 +88,13 @@ beta_parameters <- function(mu0,
   alpha <- mu0 * tau
   beta <- (1 - mu0) * tau
 
+  if (alpha <= 0 || beta <= 0) {
+    stop("Initial beta parameters must be representable as positive numbers.",
+         call. = FALSE)
+  }
+
   conditional_alpha <- alpha + s
-  conditional_beta <- beta + n - s
+  conditional_beta <- beta + (n - s)
 
   list(
     alpha = alpha,

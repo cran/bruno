@@ -7,7 +7,8 @@
 #' - validates the resulting binary classification;
 #' - preserves supplied case identifiers or creates a row-based case index;
 #' - retains paired measurements when they were used to define the event;
-#' - retains predictive-class membership when supplied;
+#' - retains predictive-class membership when supplied, preserving missing
+#'   membership and rejecting collisions during character conversion;
 #' - identifies the cases contributing to recurrence calculations;
 #' - preserves excluded cases in a case-level audit data frame.
 #'
@@ -166,7 +167,18 @@ prepare_bruno_data <- function(data,
       n = n_cases
     )
 
+    missing_group <- is.na(group_raw)
     group <- as.character(group_raw)
+    group[missing_group] <- NA_character_
+
+    # Distinct observed labels must remain distinct after conversion.
+    if (length(unique(group_raw[!missing_group])) !=
+        length(unique(group[!missing_group]))) {
+      stop(
+        "Distinct predictive-class labels become identical after character conversion.",
+        call. = FALSE
+      )
+    }
   }
 
   included <- !is.na(event)

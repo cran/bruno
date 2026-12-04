@@ -44,7 +44,7 @@ print.bruno_fit <- function(x,
     )
   }
 
-  if (!is.numeric(digits) ||
+  if (!is_real_vector(digits) ||
       length(digits) != 1L ||
       is.na(digits) ||
       !is.finite(digits) ||

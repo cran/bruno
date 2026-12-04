@@ -33,6 +33,7 @@ An object of class `"summary_bruno_fit"` containing:
     when `future_n > 1`, `predictive_interval`.
   }
 }
+The `case_counts` attribute records the total, analysed and excluded cases.
 }
 \description{
 Summarises the observed recurrence information, the initial and

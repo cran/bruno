@@ -68,6 +68,10 @@ validate_bruno_input <- function(data,
     stop("`data` must be a data frame.", call. = FALSE)
   }
 
+  if (data_supplied && anyDuplicated(names(data))) {
+    stop("`data` must have unique column names.", call. = FALSE)
+  }
+
   if (xor(pre_supplied, post_supplied)) {
     stop(
       "`pre` and `post` must either both be supplied or both be omitted.",
@@ -189,7 +193,7 @@ validate_event_vector <- function(event) {
 
   if (!is.atomic(event) ||
       is.object(event) && !is.factor(event) && !is.logical(event) &&
-      !is.numeric(event) ||
+      !is_real_vector(event) ||
       !is.null(dim(event))) {
     stop(
       "`event` must evaluate to a one-dimensional logical or binary vector.",
@@ -208,7 +212,7 @@ validate_event_vector <- function(event) {
     return(invisible(TRUE))
   }
 
-  if (!is.numeric(event)) {
+  if (!is_real_vector(event)) {
     stop(
       "`event` must be logical or numeric with values 0 and 1.",
       call. = FALSE
@@ -313,7 +317,8 @@ validate_id_vector <- function(id,
 #' Validate Predictive-Class Membership
 #'
 #' Checks that a grouping vector is one-dimensional, has the expected
-#' length, and contains at least one observed predictive-class label.
+#' length, contains no empty predictive-class labels, and contains
+#' at least one observed predictive-class label.
 #'
 #' Missing class labels are permitted so that the corresponding cases can
 #' remain visible in the audit information. Such cases do not contribute
@@ -342,6 +347,13 @@ validate_group_vector <- function(group,
     )
   }
 
+  if (any(as.character(group) == "", na.rm = TRUE)) {
+    stop(
+      "`group` must not contain empty predictive-class labels.",
+      call. = FALSE
+    )
+  }
+
   if (all(is.na(group))) {
     stop(
       "`group` must contain at least one non-missing predictive class.",
@@ -365,7 +377,7 @@ validate_group_vector <- function(group,
 #' @noRd
 validate_mu0 <- function(mu0) {
 
-  if (!is.numeric(mu0) ||
+  if (!is_real_vector(mu0) ||
       length(mu0) == 0L ||
       anyNA(mu0) ||
       any(!is.finite(mu0))) {
@@ -398,7 +410,7 @@ validate_mu0 <- function(mu0) {
 #' @noRd
 validate_tau <- function(tau) {
 
-  if (!is.numeric(tau) ||
+  if (!is_real_vector(tau) ||
       length(tau) == 0L ||
       anyNA(tau) ||
       any(!is.finite(tau))) {
@@ -567,7 +579,7 @@ validate_group_parameter <- function(x,
 #' @noRd
 validate_future_n <- function(future_n) {
 
-  if (!is.numeric(future_n) ||
+  if (!is_real_vector(future_n) ||
       length(future_n) != 1L ||
       is.na(future_n) ||
       !is.finite(future_n) ||
@@ -579,5 +591,15 @@ validate_future_n <- function(future_n) {
     )
   }
 
+  if (future_n > 1000000) {
+    stop("`future_n` must not exceed 1000000 for a full count distribution.",
+         call. = FALSE)
+  }
+
   invisible(TRUE)
+}
+
+# Internal real-valued vector predicate; excludes complex values and arrays.
+is_real_vector <- function(x) {
+  is.numeric(x) && !is.complex(x) && is.null(dim(x))
 }

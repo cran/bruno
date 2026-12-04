@@ -68,6 +68,7 @@
 #'     when `future_n > 1`, `predictive_interval`.
 #'   }
 #' }
+#' The `case_counts` attribute records the total, analysed and excluded cases.
 #'
 #' @examples
 #' dat <- data.frame(
@@ -172,6 +173,9 @@ summary.bruno_fit <- function(object,
     results = results
   )
 
+  attr(out, "case_counts") <- c(total = object$n_total,
+                                 analysed = object$n_analyzed,
+                                 excluded = object$n_excluded)
   class(out) <- "summary_bruno_fit"
 
   out
@@ -190,7 +194,7 @@ summary.bruno_fit <- function(object,
 #' @noRd
 validate_probability_level <- function(level) {
 
-  if (!is.numeric(level) ||
+  if (!is_real_vector(level) ||
       length(level) != 1L ||
       is.na(level) ||
       !is.finite(level) ||
@@ -232,7 +236,7 @@ print.summary_bruno_fit <- function(
     )
   }
 
-  if (!is.numeric(digits) ||
+  if (!is_real_vector(digits) ||
       length(digits) != 1L ||
       is.na(digits) ||
       !is.finite(digits) ||
@@ -258,7 +262,14 @@ print.summary_bruno_fit <- function(
   )
 
   cat("Predictive recurrence of a measurement-defined event\n")
-  cat("Interval level:", paste0(percentage, "%"), "\n\n")
+  cat("Interval level:", paste0(percentage, "%"), "\n")
+  counts <- attr(x, "case_counts")
+  if (!is.null(counts)) {
+    cat("Cases: total =", counts[["total"]],
+        "; analysed =", counts[["analysed"]],
+        "; excluded =", counts[["excluded"]], "\n")
+  }
+  cat("\n")
 
   for (i in seq_along(x$results)) {
 

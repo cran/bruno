@@ -11,7 +11,8 @@
 
 \item{future_n}{Optional positive integer giving the number of future
 cases for which the recurrence-count distribution is required. If
-omitted, the value originally supplied to [bruno()] is used.}
+omitted, the value originally supplied to [bruno()] is used.
+A maximum of 1,000,000 cases is supported for a full count distribution.}
 
 \item{...}{Additional arguments. Currently unused.}
 }
